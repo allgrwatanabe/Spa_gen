@@ -84,25 +84,35 @@
         </div>
       </div>
       <div class="field">
-        <label>ペットボトル1本の仕入値（円・税込）</label>
-        <input type="number" id="bottlePrice" value="80" min="1" inputmode="numeric">
+        <label>500mlペットボトル1本の価格（税込）</label>
+        <select id="bottlePriceSel">
+          <option value="custom" selected>自由入力</option>
+          <option value="65">65円（Amazon最安値クラス）</option>
+          <option value="80">80円（Amazon平均）</option>
+          <option value="100">100円</option>
+          <option value="120">120円</option>
+        </select>
+        <div class="custom-wrap" id="customBottleWrap" style="display:block;">
+          <input type="number" id="bottlePrice" placeholder="金額を円で入力" min="1" inputmode="numeric">
+          <p class="custom-hint">半角数字で円単位入力</p>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="section-title">ディスペンサー導入費用</div>
       <div class="field">
-        <label>販売価格（税込）</label>
+        <label>ディスペンサー本体卸価格（税込）<br><span class="field-note">※本体・レギュレーター・出荷料・1回目浄水フィルター代込み</span></label>
         <select id="dispenserCost">
+          <option value="custom" selected>自由入力</option>
           <option value="255000">255,000円</option>
           <option value="355000">355,000円</option>
           <option value="455000">455,000円</option>
           <option value="555000">555,000円</option>
           <option value="655000">655,000円</option>
-          <option value="755000" selected>755,000円</option>
-          <option value="custom">自由入力</option>
+          <option value="755000">755,000円</option>
         </select>
-        <div class="custom-wrap" id="customCostWrap">
+        <div class="custom-wrap" id="customCostWrap" style="display:block;">
           <input type="number" id="customCost" placeholder="例：330000" min="1" inputmode="numeric">
           <p class="custom-hint">半角数字で円単位入力</p>
         </div>
@@ -110,12 +120,12 @@
       <div class="field">
         <label>2回目以降のフィルター代（1本・税込）<br><span class="field-note">※半年ごとに交換、年2本必要</span></label>
         <select id="filterPrice">
+          <option value="custom" selected>自由入力</option>
           <option value="7700">7,700円</option>
           <option value="11000">11,000円</option>
-          <option value="15400" selected>15,400円</option>
-          <option value="custom">自由入力</option>
+          <option value="15400">15,400円</option>
         </select>
-        <div class="custom-wrap" id="customFilterWrap">
+        <div class="custom-wrap" id="customFilterWrap" style="display:block;">
           <input type="number" id="customFilter" placeholder="例：8800" min="7700" inputmode="numeric">
           <p class="custom-hint">7,700円以上で入力してください</p>
         </div>
@@ -124,6 +134,7 @@
 
     <div class="card">
       <div class="section-title">小規模事業者持続化補助金</div>
+      <p style="font-size:12px;color:#718096;margin-bottom:12px;">※賃金引上げ特例枠（最大200万円）を利用する前提でのシミュレーションです。</p>
       <div class="field">
         <label>補助金の活用</label>
         <div class="radio-group">
@@ -195,7 +206,7 @@
 
     <div class="card">
       <div class="section-title">初期費用の回収期間</div>
-      <div class="compare-row"><span class="clabel">販売価格</span><span class="cval" id="r-initial">-</span></div>
+      <div class="compare-row"><span class="clabel">ディスペンサー本体卸価格</span><span class="cval" id="r-initial">-</span></div>
       <div id="subsidy-block" class="hidden">
         <div class="compare-row"><span class="clabel">補助金額（賃金引上げ枠・上限200万円）</span><span class="cval green" id="r-subsidy-amount">-</span></div>
         <div class="compare-row"><span class="clabel">賃上げコスト（+50円×1,640時間）</span><span class="cval red" id="r-wage-cost">+¥82,000</span></div>
@@ -218,7 +229,7 @@
     <div class="card">
       <div class="summary-row"><span>1日の使用量</span><span id="r-usage">-</span></div>
       <div class="summary-row"><span>ペットボトル仕入値</span><span id="r-price">-</span></div>
-      <div class="summary-row"><span>販売価格</span><span id="r-cost">-</span></div>
+      <div class="summary-row"><span>ディスペンサー本体卸価格</span><span id="r-cost">-</span></div>
       <div class="summary-row"><span>フィルター代（1本）</span><span id="r-filter">-</span></div>
     </div>
 
