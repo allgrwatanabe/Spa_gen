@@ -92,7 +92,7 @@
           <option value="100">100円</option>
           <option value="120">120円</option>
         </select>
-        <div class="custom-wrap" id="customBottleWrap" style="display:block;">
+        <div class="custom-wrap" id="customBottleWrap">
           <input type="number" id="bottlePrice" placeholder="金額を円で入力" min="1" inputmode="numeric">
           <p class="custom-hint">半角数字で円単位入力</p>
         </div>
@@ -112,7 +112,7 @@
           <option value="655000">655,000円</option>
           <option value="755000">755,000円</option>
         </select>
-        <div class="custom-wrap" id="customCostWrap" style="display:block;">
+        <div class="custom-wrap" id="customCostWrap">
           <input type="number" id="customCost" placeholder="例：330000" min="1" inputmode="numeric">
           <p class="custom-hint">半角数字で円単位入力</p>
         </div>
@@ -125,7 +125,7 @@
           <option value="11000">11,000円</option>
           <option value="15400">15,400円</option>
         </select>
-        <div class="custom-wrap" id="customFilterWrap" style="display:block;">
+        <div class="custom-wrap" id="customFilterWrap">
           <input type="number" id="customFilter" placeholder="例：8800" min="7700" inputmode="numeric">
           <p class="custom-hint">7,700円以上で入力してください</p>
         </div>
@@ -239,6 +239,8 @@
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+  var bottlePriceSel    = document.getElementById('bottlePriceSel');
+  var customBottleWrap  = document.getElementById('customBottleWrap');
   var rangeUsage        = document.getElementById('rangeUsage');
   var numUsage          = document.getElementById('numUsage');
   var bottlePrice       = document.getElementById('bottlePrice');
@@ -271,13 +273,20 @@ document.addEventListener('DOMContentLoaded', function () {
   numUsage.addEventListener('input',   function () { rangeUsage.value = this.value || 1; });
   numUsage.addEventListener('blur',    function () { if (!this.value || parseInt(this.value) <= 0) { this.value = 1; rangeUsage.value = 1; } });
 
+  function syncBottleWrap() { customBottleWrap.style.display = bottlePriceSel.value === 'custom' ? 'block' : 'none'; }
+  bottlePriceSel.addEventListener('change', syncBottleWrap);
+  bottlePriceSel.addEventListener('input',  syncBottleWrap);
+  syncBottleWrap();
+
   function syncCostWrap() { customCostWrap.style.display = dispenserSel.value === 'custom' ? 'block' : 'none'; if (dispenserSel.value !== 'custom') customCost.classList.remove('error'); }
   dispenserSel.addEventListener('change', syncCostWrap);
   dispenserSel.addEventListener('input',  syncCostWrap);
+  syncCostWrap();
 
   function syncFilterWrap() { customFilterWrap.style.display = filterSel.value === 'custom' ? 'block' : 'none'; if (filterSel.value !== 'custom') customFilter.classList.remove('error'); }
   filterSel.addEventListener('change', syncFilterWrap);
   filterSel.addEventListener('input',  syncFilterWrap);
+  syncFilterWrap();
 
   function getSubsidyUse() {
     var radios = document.querySelectorAll('input[name="subsidyUse"]');
@@ -322,7 +331,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   btnCalc.addEventListener('click', function () {
     var usage = parseFloat(numUsage.value)    || 0;
-    var price = parseFloat(bottlePrice.value) || 0;
+    var price;
+    if (bottlePriceSel.value === 'custom') {
+      price = parseFloat(bottlePrice.value) || 0;
+      if (price <= 0) { bottlePrice.style.borderColor = '#c53030'; bottlePrice.focus(); return; }
+      bottlePrice.style.borderColor = '';
+    } else {
+      price = parseFloat(bottlePriceSel.value) || 0;
+    }
     var cost, filter;
 
     if (dispenserSel.value === 'custom') {
